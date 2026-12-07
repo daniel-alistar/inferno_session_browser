@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-gem 'inferno_core', ENV.fetch('INFERNO_CORE_VERSION', '1.4.4')
+gem 'inferno_core', ENV.fetch('INFERNO_CORE_VERSION', '1.6.0')
 require 'inferno_session_browser'
 require 'puma'
 require 'sequel'

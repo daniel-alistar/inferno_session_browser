@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        inferno: ['1.4.0', '1.4.4']
+        inferno: ['1.4.0', '1.4.4', '1.5.0', '1.6.0']
         database: [sqlite, postgres]
     env:
       INFERNO_CORE_VERSION: '${{ matrix.inferno }}'
@@ -41,8 +41,6 @@ jobs:
           bundle exec ruby test/installed_gem_smoke.rb "$gem_package"
   browser:
     runs-on: ubuntu-latest
-    env:
-      INFERNO_CORE_VERSION: '1.4.4'
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
