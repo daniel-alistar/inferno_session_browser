@@ -6,7 +6,7 @@ require 'yaml'
 require 'json'
 require 'sequel'
 require 'rack/mock'
-gem 'inferno_core', ENV.fetch('INFERNO_CORE_VERSION', '1.4.4')
+gem 'inferno_core', ENV.fetch('INFERNO_CORE_VERSION', '1.6.0')
 Sequel.extension :migration
 
 mode = ARGV.fetch(0, 'before')
@@ -49,7 +49,7 @@ Dir.mktmpdir('inferno-browser-host') do |directory|
                          else
                            "gem 'inferno_session_browser', path: #{project.dump}"
                          end
-    File.write('Gemfile', "source 'https://rubygems.org'\ngem 'inferno_core', #{ENV.fetch('INFERNO_CORE_VERSION', '1.4.4').dump}\ngem 'rack', #{Rack.release.dump}\ngem 'sequel', #{Sequel::VERSION.dump}\n#{browser_dependency}\n")
+    File.write('Gemfile', "source 'https://rubygems.org'\ngem 'inferno_core', #{ENV.fetch('INFERNO_CORE_VERSION', '1.6.0').dump}\ngem 'rack', #{Rack.release.dump}\ngem 'sequel', #{Sequel::VERSION.dump}\n#{browser_dependency}\n")
     ENV['BUNDLE_GEMFILE'] = File.join(directory, 'Gemfile')
     require 'bundler'
     Bundler.reset!
